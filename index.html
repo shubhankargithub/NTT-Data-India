@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubhankar Chavan - Information Security Consultant Application | NTT Data India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ntt-blue: #0052A3;
+            --ntt-blue-light: #0066CC;
+            --ntt-blue-dark: #003D80;
+            --ntt-accent: #00D4FF;
+            --ntt-gold: #FDB913;
+            --bg-white: #FFFFFF;
+            --bg-light: #F7F9FC;
+            --text-dark: #1a1a1a;
+            --text-grey: #555555;
+            --border-light: #E8EEF5;
+            --shadow-sm: 0 2px 8px rgba(0, 82, 163, 0.08);
+            --shadow-md: 0 6px 16px rgba(0, 82, 163, 0.12);
+            --shadow-lg: 0 12px 32px rgba(0, 82, 163, 0.16);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F5FF 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--ntt-blue);
+            color: var(--bg-white);
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+        }
+
+        .logo {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 36px;
+            color: var(--bg-white);
+            backdrop-filter: blur(10px);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-text h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0.3rem 0;
+            font-weight: 400;
+        }
+
+        .meta-info {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.85rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item strong {
+            color: var(--ntt-gold);
+            font-weight: 700;
+        }
+
+        .meta-item span {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--ntt-blue) 0%, var(--ntt-blue-light) 100%);
+            color: var(--bg-white);
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(253, 185, 19, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(255, 255, 255, 0.02) 4px
+                );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.6rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--ntt-gold);
+            color: var(--ntt-blue);
+            padding: 1rem 2.2rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(253, 185, 19, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(253, 185, 19, 0.4);
+            background: #FFD700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 3.5rem auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.7s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 3px solid var(--ntt-blue);
+        }
+
+        .section-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.9rem;
+            color: var(--ntt-blue);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-icon {
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, var(--ntt-blue), var(--ntt-gold));
+            border-radius: 50%;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 82, 163, 0.7); }
+            50% { box-shadow: 0 0 0 12px rgba(0, 82, 163, 0); }
+        }
+
+        /* Letter Content */
+        .letter-content {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            line-height: 1.8;
+            border-left: 5px solid var(--ntt-blue);
+        }
+
+        .salutation {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            color: var(--ntt-blue);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .letter-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            text-align: justify;
+            font-size: 0.98rem;
+        }
+
+        .letter-content strong {
+            color: var(--ntt-blue);
+            font-weight: 700;
+        }
+
+        .letter-content ul {
+            margin: 1.5rem 0 1.5rem 2rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .letter-content li {
+            margin: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .letter-content li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--ntt-blue);
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 0;
+        }
+
+        .skill-card {
+            background: var(--bg-white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--ntt-blue), var(--ntt-gold));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(0, 82, 163, 0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .skill-card:hover {
+            border-color: var(--ntt-blue);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, var(--ntt-blue), var(--ntt-blue-light));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 1.2rem;
+            color: var(--bg-white);
+            box-shadow: 0 3px 12px rgba(0, 82, 163, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            color: var(--ntt-blue);
+            margin-bottom: 0.7rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p {
+            font-size: 0.94rem;
+            color: var(--text-grey);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Commitment Section */
+        .commitment-box {
+            background: linear-gradient(135deg, var(--ntt-blue) 0%, var(--ntt-blue-light) 100%);
+            color: var(--bg-white);
+            padding: 3.5rem 3rem;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .commitment-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .commitment-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .commitment-box p {
+            font-size: 1.02rem;
+            color: rgba(255, 255, 255, 0.95);
+            position: relative;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .commitment-accent {
+            color: var(--ntt-gold);
+            font-weight: 800;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--ntt-blue);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.5rem;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+            border-left: 3px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: #E8F4FF;
+            transform: translateX(8px);
+            border-left-color: var(--ntt-blue);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--ntt-blue), var(--ntt-blue-light));
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-white);
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0, 82, 163, 0.15);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            color: var(--text-grey);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-info a {
+            color: var(--ntt-blue);
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: block;
+            word-break: break-all;
+            font-size: 0.95rem;
+        }
+
+        .contact-info a:hover {
+            color: var(--ntt-gold);
+            text-decoration: underline;
+        }
+
+        /* Closing Statement */
+        .closing-statement {
+            background: linear-gradient(135deg, var(--ntt-blue) 0%, var(--ntt-blue-light) 100%);
+            color: var(--bg-white);
+            padding: 4rem 3rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 4rem;
+            box-shadow: 0 16px 40px rgba(0, 82, 163, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .closing-statement::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(253, 185, 19, 0.08) 0%, transparent 50%);
+            animation: shiftGradient 6s ease infinite;
+        }
+
+        @keyframes shiftGradient {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, 30px); }
+        }
+
+        .closing-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+            line-height: 1.5;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .closing-text .company-name {
+            display: inline-block;
+            color: var(--ntt-gold);
+            font-weight: 900;
+        }
+
+        .closing-text .domain {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        /* Footer */
+        .footer {
+            background: #222222;
+            color: var(--bg-white);
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 5rem;
+            font-size: 0.85rem;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ntt-blue), transparent);
+            margin: 3.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+                text-align: center;
+            }
+
+            .header-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                padding: 3rem 1.5rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .letter-content {
+                padding: 2rem;
+            }
+
+            .letter-content p {
+                text-align: left;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .closing-text {
+                font-size: 1.4rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                width: 70px;
+                height: 70px;
+                font-size: 28px;
+            }
+
+            .header-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+                margin: 2rem auto;
+            }
+
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+
+            .closing-text {
+                font-size: 1.1rem;
+            }
+
+            .section-header h3 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">NT</div>
+            </div>
+            <div class="header-text">
+                <h1>NTT DATA</h1>
+                <p>Make this the place where you grow | Accelerate your career</p>
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <strong>Role:</strong>
+                        <span>Information Security Consultant / Risk Analyst</span>
+                    </div>
+                    <div class="meta-item">
+                        <strong>Location:</strong>
+                        <span>Pune, India</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Building Secure Futures Through Risk Intelligence & Compliance Excellence</h2>
+            <p>An application from a forward-thinking information security professional committed to helping enterprises navigate complex risk landscapes and achieve robust regulatory compliance through strategic consulting</p>
+            <a href="mailto:careers.india@nttdata.com" class="cta-button">Get In Touch</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <section>
+            <div class="letter-content">
+                <p class="salutation">Dear NTT Data Recruitment Team,</p>
+
+                <p>I am <strong>Shubhankar Chavan</strong>, an information security professional from <strong>MIT-ADT University</strong>, writing to express my strong interest in the <strong>Information Security Consultant / Risk Analyst</strong> position at NTT Data India. Your organization's commitment to "Make this the place where you grow" and your position as a top 10 global IT services provider resonate deeply with my passion for helping enterprises build resilient security and risk management programs. I am excited to contribute my expertise in IT risk assessment, ISO 27001 compliance, Governance, Risk & Compliance (GRC) frameworks, and cloud & network security consulting to empower NTT Data's clients' digital transformation journeys securely.</p>
+
+                <p>NTT Data's focus on responsible innovation and digital infrastructure leadership, combined with your commitment to serving 75% of the Fortune Global 100, demands security consultants who understand the nuanced intersection of business risk, regulatory requirements, and technology solutions. Your emphasis on thinking big, acting bold, and respecting every voice creates an environment where security consulting excellence thrives. I am eager to be part of a team that makes enterprise risk management truly essential to business success.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Why NTT Data -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Why NTT Data?</h3>
+            </div>
+            <div class="letter-content">
+                <p>NTT Data's position as a trusted partner to the world's most critical organizations across banking, healthcare, manufacturing, and government sectors demands security consultants with both technical depth and strategic business acumen. Your global delivery model and commitment to responsible innovation create a unique environment for enterprise risk management excellence. I am drawn to NTT Data because:</p>
+                <ul>
+                    <li><strong>Enterprise Risk Consulting at Scale:</strong> Advising Fortune Global 100 companies on IT risk assessment, cyber risk management, and security strategy requires deep expertise in navigating complex, global risk landscapes—a domain where I'm passionate about delivering strategic value.</li>
+                    <li><strong>Regulatory Compliance Imperative:</strong> Your clients operate in heavily regulated industries (banking, healthcare, government). Mastering ISO 27001, NIST frameworks, GDPR, and industry-specific regulations is mission-critical and intellectually stimulating.</li>
+                    <li><strong>GRC Framework Expertise:</strong> Implementing robust Governance, Risk & Compliance programs requires orchestrating people, processes, and technology—a holistic approach I find deeply meaningful.</li>
+                    <li><strong>Cloud & Network Security Maturity:</strong> As organizations migrate to hybrid cloud, your consulting expertise in cloud security posture, network architecture, and infrastructure risk management is increasingly valuable.</li>
+                    <li><strong>AI-First Innovation Culture:</strong> NTT Data's investment in AI research and responsible innovation means security consulting evolves with emerging technologies and emerging risks.</li>
+                    <li><strong>People-First Growth Environment:</strong> Your Top Employer status across 37 countries signals a culture where professional development and career growth are genuine commitments.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Core Competencies -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>My Core Competencies</h3>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">⚖️</div>
+                    <h4>IT Risk Assessment</h4>
+                    <p>Enterprise IT risk analysis, vulnerability assessment, risk quantification, risk heat mapping, and strategic risk mitigation roadmap development for complex IT environments.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔐</div>
+                    <h4>ISO 27001 Compliance</h4>
+                    <p>Information Security Management System design, implementation, audit preparation, certification guidance, and continuous compliance maintenance across global organizations.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📋</div>
+                    <h4>GRC (Governance, Risk & Compliance)</h4>
+                    <p>GRC framework selection and deployment, control design and implementation, compliance reporting, audit management, and integrated risk management program orchestration.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">☁️</div>
+                    <h4>Cloud Security Consulting</h4>
+                    <p>Cloud architecture security assessment, cloud compliance frameworks, misconfigurations identification, cloud-native security controls, and multi-cloud risk management strategies.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🔗</div>
+                    <h4>Network Security Consulting</h4>
+                    <p>Network architecture security assessment, segmentation strategy, access control frameworks, threat landscape analysis, and secure network design recommendations.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📊</div>
+                    <h4>Security Metrics & Reporting</h4>
+                    <p>Risk KPI development, security metrics dashboards, compliance reporting, executive risk communication, and data-driven security decision support for leadership.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Commitment -->
+        <section>
+            <div class="commitment-box">
+                <h4>My Commitment to NTT Data</h4>
+                <p>I am committed to <span class="commitment-accent">delivering strategic security consulting that transforms enterprise risk management from a compliance checkbox into a business enabler</span>. I bring deep technical expertise in risk frameworks combined with a consultative mindset and genuine curiosity about clients' business challenges. Together, we can ensure NTT Data remains the trusted advisor to the world's most critical organizations in their journey toward secure, resilient digital transformation.</p>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Contact Information -->
+        <section>
+            <div class="section-header">
+                <div class="section-icon"></div>
+                <h3>Connect With Me</h3>
+            </div>
+            <div class="contact-section">
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Email</div>
+                            <a href="mailto:shubhankarchavan01@gmail.com">shubhankarchavan01@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Phone</div>
+                            <a href="tel:+919657526862">+91-9657526862</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div class="contact-info">
+                            <div class="contact-label">LinkedIn</div>
+                            <a href="https://www.linkedin.com/in/shubhankarchavan/" target="_blank">shubhankarchavan</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💻</div>
+                        <div class="contact-info">
+                            <div class="contact-label">GitHub</div>
+                            <a href="https://github.com/shubhankargithub" target="_blank">shubhankargithub</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Portfolio</div>
+                            <a href="https://shubhankargithub.github.io/SHUBHANKAR/" target="_blank">View My Work</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">👤</div>
+                        <div class="contact-info">
+                            <div class="contact-label">Google Profile</div>
+                            <a href="http://g.co/kgs/Z9ug8w" target="_blank">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border-light); text-align: center;">
+                    <p style="color: var(--text-dark); font-size: 0.95rem; margin-bottom: 0.8rem; font-weight: 600;">
+                        <strong style="color: var(--ntt-blue);">Official HR Email:</strong>
+                    </p>
+                    <a href="mailto:careers.india@nttdata.com" style="color: var(--ntt-blue); text-decoration: none; font-weight: 700; font-size: 1rem;">careers.india@nttdata.com</a>
+                    <p style="color: var(--text-grey); font-size: 0.85rem; margin-top: 1rem;">
+                        <a href="https://in.linkedin.com/jobs/ntt-data-pune-jobs" target="_blank" style="color: var(--ntt-blue); text-decoration: none;">View NTT Data Security & Risk Job Opportunities</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Statement -->
+        <section class="closing-statement">
+            <p class="closing-text">
+                Wishing <span class="company-name">NTT Data</span> <span class="domain">continued success and leadership in secure digital transformation, responsible innovation, and enterprise risk excellence.</span>
+            </p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><strong>Shubhankar Chavan</strong> | MIT-ADT University | Information Security Professional</p>
+        <p>This application reflects genuine passion for enterprise risk management and commitment to NTT Data's mission of digital excellence.</p>
+        <p style="margin-top: 1.5rem; opacity: 0.7;">© 2025. Professional Application Document.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.7s ease-out, transform 0.7s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
